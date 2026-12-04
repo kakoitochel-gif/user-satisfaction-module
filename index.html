@@ -1,12 +1,105 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Модуль оценки удовлетворенности пользователей</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
-    
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Модуль удовлетворенности пользователей</h1>
+    </div>
+
+    <div class="top-right">
+      <span id="roleBadge" class="role-badge">Гость</span>
+      <div id="menuBox" class="menu-wrap">
+        <button id="menuButton" type="button" class="dots-button" aria-label="Меню">⋮</button>
+        <div id="menuList" class="menu-list hidden">
+          <button id="openAdminButton" type="button">Войти как администратор</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Вход пользователя -->
+    <section id="loginScreen" class="card login-card">
+      <p class="tag">Авторизация</p>
+      <h2>Вход пользователя</h2>
+      <p class="subtitle">Укажите ФИО или никнейм и выберите вашу роль в системе.</p>
+
+      <form id="loginForm" novalidate>
+        <label>
+          ФИО или Никнейм
+          <input id="userNameInput" type="text" placeholder="Например: Алексей_Смирнов" />
+        </label>
+        <p id="loginError" class="error"></p>
+
+        <label>
+          Роль
+          <select id="userRoleSelect">
+            <option value="Клиент">Клиент</option>
+            <option value="Сотрудник">Сотрудник</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn-primary">Продолжить</button>
+      </form>
+    </section>
+
+    <!-- Экран пользователя -->
+    <section id="userScreen" class="card hidden">
+      <div class="card-head">
+        <div>
+          <p class="tag">Пользователь</p>
+          <h2>Форма отзыва</h2>
+        </div>
+        <button id="logoutUserButton" type="button" class="btn-light">Выйти</button>
+      </div>
+      <p id="welcomeText" class="info-box"></p>
+      <p class="subtitle">Здесь размещается форма обратной связи с выбором категории, оценкой и текстом отзыва.</p>
+    </section>
+
+    <!-- Экран администратора -->
+    <section id="adminScreen" class="card hidden">
+      <div class="card-head">
+        <div>
+          <p class="tag">Аналитика</p>
+          <h2>Панель администратора</h2>
+        </div>
+        <button id="logoutAdminButton" type="button" class="btn-light">Выйти из админки</button>
+      </div>
+      <p class="subtitle">Здесь отображаются сводные показатели удовлетворенности, фильтры и записи пользователей.</p>
+    </section>
+  </main>
+
+  <!-- Модальное окно входа администратора -->
+  <div id="adminModal" class="modal hidden">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3>Вход администратора</h3>
+        <button id="closeAdminButton" type="button" class="btn-light">✕</button>
+      </div>
+      <p class="subtitle">Данные для входа: логин <b>admin</b>, пароль <b>1234</b>.</p>
+
+      <form id="adminForm" novalidate>
+        <label>
+          Логин
+          <input id="adminLoginInput" type="text" placeholder="admin" />
+        </label>
+        <label>
+          Пароль
+          <input id="adminPassInput" type="password" placeholder="1234" />
+        </label>
+        <p id="adminError" class="error"></p>
+        <button type="submit" class="btn-primary">Войти в панель</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Модуль оценки удовлетворенности пользователей</title>
+  <title>Оценки пользователей</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="top-bar">
     <div class="brand">
       <span class="brand-dot"></span>
-      <h1>Модуль удовлетворенности пользователей</h1>
+      <h1>Отзывы пользователей</h1>
     </div>
 
     <div class="top-right">
@@ -27,7 +27,7 @@
   <main class="page">
     <!-- Вход пользователя -->
     <section id="loginScreen" class="card login-card">
-      <p class="tag">Авторизация</p>
+      <p class="tag">Главная страница</p>
       <h2>Вход пользователя</h2>
       <p class="subtitle">Укажите ФИО или никнейм и выберите вашу роль в системе.</p>
 
@@ -50,7 +50,7 @@
       </form>
     </section>
 
-    <!-- Экран пользователя -->
+    <!-- Экран пользователя: форма отзыва -->
     <section id="userScreen" class="card hidden">
       <div class="card-head">
         <div>
@@ -59,8 +59,44 @@
         </div>
         <button id="logoutUserButton" type="button" class="btn-light">Выйти</button>
       </div>
+
       <p id="welcomeText" class="info-box"></p>
-      <p class="subtitle">Здесь размещается форма обратной связи с выбором категории, оценкой и текстом отзыва.</p>
+
+      <form id="reviewForm" novalidate>
+        <div class="two-cols">
+          <label>
+            Дата
+            <input id="reviewDateInput" type="date" />
+          </label>
+
+          <label>
+            Категория
+            <select id="categorySelect">
+              <option value="Интерфейс">Интерфейс</option>
+              <option value="Скорость работы">Скорость работы</option>
+              <option value="Поддержка">Поддержка</option>
+              <option value="Функциональность">Функциональность</option>
+            </select>
+          </label>
+        </div>
+        <p id="dateError" class="error"></p>
+
+        <label>
+          Оценка (от 1 до 5)
+          <input id="ratingInput" type="text" placeholder="Введите число от 1 до 5" />
+        </label>
+        <p id="ratingError" class="error"></p>
+
+        <label>
+          Текст отзыва или претензии
+          <textarea id="commentInput" rows="4" placeholder="Опишите ваш опыт работы с системой..."></textarea>
+        </label>
+        <p id="commentError" class="error"></p>
+
+        <button type="submit" class="btn-primary">Отправить отзыв</button>
+      </form>
+
+      <p id="saveMessage" class="success hidden"></p>
     </section>
 
     <!-- Экран администратора -->
@@ -72,7 +108,7 @@
         </div>
         <button id="logoutAdminButton" type="button" class="btn-light">Выйти из админки</button>
       </div>
-      <p class="subtitle">Здесь отображаются сводные показатели удовлетворенности, фильтры и записи пользователей.</p>
+      <p id="reviewsCountText" class="subtitle"></p>
     </section>
   </main>
 

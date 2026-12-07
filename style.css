@@ -160,6 +160,19 @@ h2, h3 {
   border-radius: 6px;
   background: #efece4;
   font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
 }
 
 form {
@@ -176,15 +189,16 @@ label {
   font-weight: 500;
 }
 
-input, select {
+input, select, textarea {
   padding: 10px 12px;
   border: 1px solid #c5c0b5;
   border-radius: 6px;
   background: #fff;
   font-size: 14px;
+  font-family: inherit;
 }
 
-input:focus, select:focus {
+input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: #e04f33;
 }
@@ -221,6 +235,15 @@ button {
   margin: -6px 0 0;
   color: #c62828;
   font-size: 13px;
+}
+
+.success {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #e7f4ec;
+  color: #1b5e20;
+  font-size: 14px;
 }
 
 .modal {

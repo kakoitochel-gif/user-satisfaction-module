@@ -1,13 +1,43 @@
+const STORAGE_KEY = "feedbackReviews";
+
 let currentUser = {
   name: "",
   role: ""
 };
+
+let reviewsList = loadReviews();
+
+function loadReviews() {
+  const savedText = localStorage.getItem(STORAGE_KEY);
+  if (!savedText) {
+    return [];
+  }
+  try {
+    const parsedData = JSON.parse(savedText);
+    return Array.isArray(parsedData) ? parsedData : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function saveReviews(list) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+function getTodayDateString() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
 
 const loginScreen = document.getElementById("loginScreen");
 const userScreen = document.getElementById("userScreen");
 const adminScreen = document.getElementById("adminScreen");
 const roleBadge = document.getElementById("roleBadge");
 const welcomeText = document.getElementById("welcomeText");
+const reviewsCountText = document.getElementById("reviewsCountText");
 
 const menuBox = document.getElementById("menuBox");
 const menuButton = document.getElementById("menuButton");
@@ -16,6 +46,21 @@ const openAdminButton = document.getElementById("openAdminButton");
 
 const adminModal = document.getElementById("adminModal");
 const closeAdminButton = document.getElementById("closeAdminButton");
+
+const reviewDateInput = document.getElementById("reviewDateInput");
+const categorySelect = document.getElementById("categorySelect");
+const ratingInput = document.getElementById("ratingInput");
+const commentInput = document.getElementById("commentInput");
+const dateError = document.getElementById("dateError");
+const ratingError = document.getElementById("ratingError");
+const commentError = document.getElementById("commentError");
+const saveMessage = document.getElementById("saveMessage");
+
+function setupDateLimits() {
+  const todayStr = getTodayDateString();
+  reviewDateInput.max = todayStr;
+  reviewDateInput.value = todayStr;
+}
 
 function showScreen(screenName) {
   loginScreen.classList.add("hidden");
@@ -32,10 +77,14 @@ function showScreen(screenName) {
     roleBadge.textContent = `${currentUser.role}: ${currentUser.name}`;
     menuBox.classList.add("hidden");
     welcomeText.textContent = `Вы вошли как ${currentUser.role.toLowerCase()} (${currentUser.name}).`;
+    setupDateLimits();
+    dateError.textContent = "";
+    saveMessage.classList.add("hidden");
   } else if (screenName === "admin") {
     adminScreen.classList.remove("hidden");
     roleBadge.textContent = "Администратор";
     menuBox.classList.add("hidden");
+    reviewsCountText.textContent = `Сохранено отзывов: ${reviewsList.length}.`;
   }
 }
 
@@ -74,6 +123,64 @@ loginForm.addEventListener("submit", (event) => {
     role: userRoleSelect.value
   };
   showScreen("user");
+});
+
+const reviewForm = document.getElementById("reviewForm");
+
+reviewForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const todayStr = getTodayDateString();
+  const reviewDate = reviewDateInput.value;
+  const ratingText = ratingInput.value.trim();
+  const ratingNumber = Number(ratingText);
+  const commentText = commentInput.value.trim();
+
+  let isValid = true;
+  dateError.textContent = "";
+  ratingError.textContent = "";
+  commentError.textContent = "";
+  saveMessage.classList.add("hidden");
+
+  if (!reviewDate) {
+    dateError.textContent = "Выберите дату отзыва.";
+    isValid = false;
+  } else if (reviewDate > todayStr) {
+    dateError.textContent = "Дата отзыва не может быть больше сегодняшнего дня.";
+    isValid = false;
+  }
+
+  if (ratingText === "" || !/^[1-5]$/.test(ratingText) || Number.isNaN(ratingNumber)) {
+    ratingError.textContent = "Введите оценку от 1 до 5 (только цифру, без букв).";
+    isValid = false;
+  }
+
+  if (commentText === "") {
+    commentError.textContent = "Поле отзыва не должно быть пустым.";
+    isValid = false;
+  }
+
+  if (!isValid) {
+    return;
+  }
+
+  const newReview = {
+    id: Date.now(),
+    authorName: currentUser.name,
+    userRole: currentUser.role,
+    reviewDate: reviewDate,
+    category: categorySelect.value,
+    rating: ratingNumber,
+    comment: commentText
+  };
+
+  reviewsList.push(newReview);
+  saveReviews(reviewsList);
+
+  ratingInput.value = "";
+  commentInput.value = "";
+  saveMessage.textContent = "Отзыв сохранён.";
+  saveMessage.classList.remove("hidden");
 });
 
 openAdminButton.addEventListener("click", () => {

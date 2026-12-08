@@ -1,6 +1,8 @@
 const STORAGE_KEY = "feedbackReviews";
 const CATEGORIES = ["Интерфейс", "Скорость работы", "Поддержка", "Функциональность"];
 const ROLES = ["Клиент", "Сотрудник"];
+const MIN_COMMENT_LEN = 5;
+const MAX_COMMENT_LEN = 500;
 
 let currentUser = {
   name: "",
@@ -21,7 +23,8 @@ function isValidReviewItem(item) {
   const hasCategory = CATEGORIES.includes(item.category);
   const ratingNum = Number(item.rating);
   const hasRating = Number.isInteger(ratingNum) && ratingNum >= 1 && ratingNum <= 5;
-  const hasComment = typeof item.comment === "string" && item.comment.trim() !== "";
+  const commentTrimmed = typeof item.comment === "string" ? item.comment.trim() : "";
+  const hasComment = commentTrimmed.length >= MIN_COMMENT_LEN && commentTrimmed.length <= MAX_COMMENT_LEN;
 
   return hasId && hasAuthor && hasRole && hasDate && hasCategory && hasRating && hasComment;
 }
@@ -313,7 +316,7 @@ loginForm.addEventListener("submit", (event) => {
   showScreen("user");
 });
 
-// Валидация формы отзыва: дата не из будущего, оценка строго цифра 1–5, текст не пустой (для гостя)
+// Валидация формы отзыва: дата не из будущего, оценка 1–5, длина комментария 5–500 символов (для гостя)
 const reviewForm = document.getElementById("reviewForm");
 
 reviewForm.addEventListener("submit", (event) => {
@@ -346,6 +349,12 @@ reviewForm.addEventListener("submit", (event) => {
 
   if (commentText === "") {
     commentError.textContent = "Поле отзыва не должно быть пустым.";
+    isValid = false;
+  } else if (commentText.length < MIN_COMMENT_LEN) {
+    commentError.textContent = `Отзыв слишком короткий (минимум ${MIN_COMMENT_LEN} символов).`;
+    isValid = false;
+  } else if (commentText.length > MAX_COMMENT_LEN) {
+    commentError.textContent = `Отзыв слишком длинный (максимум ${MAX_COMMENT_LEN} символов).`;
     isValid = false;
   }
 

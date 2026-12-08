@@ -99,7 +99,7 @@
       <p id="saveMessage" class="success hidden"></p>
     </section>
 
-    <!-- Экран администратора -->
+    <!-- Панель администратора -->
     <section id="adminScreen" class="card hidden">
       <div class="card-head">
         <div>
@@ -108,7 +108,65 @@
         </div>
         <button id="logoutAdminButton" type="button" class="btn-light">Выйти из админки</button>
       </div>
-      <p id="reviewsCountText" class="subtitle"></p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Всего отзывов</span>
+          <strong id="totalReviewsValue" class="stat-number">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Средний балл</span>
+          <strong id="avgRatingValue" class="stat-number">0.0</strong>
+        </div>
+        <div class="stat-box critical-stat">
+          <span class="stat-label">Критичных (1–2)</span>
+          <strong id="criticalCountValue" class="stat-number">0</strong>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <h3>Средний балл по категориям</h3>
+        <div id="categoryStatsList" class="category-grid"></div>
+      </div>
+
+      <div class="toolbar">
+        <label class="filter-field">
+          Роль
+          <select id="filterRoleSelect">
+            <option value="all">Все роли</option>
+            <option value="Клиент">Клиент</option>
+            <option value="Сотрудник">Сотрудник</option>
+          </select>
+        </label>
+
+        <label class="filter-field">
+          Категория
+          <select id="filterCategorySelect">
+            <option value="all">Все категории</option>
+            <option value="Интерфейс">Интерфейс</option>
+            <option value="Скорость работы">Скорость работы</option>
+            <option value="Поддержка">Поддержка</option>
+            <option value="Функциональность">Функциональность</option>
+          </select>
+        </label>
+
+        <label class="check-field">
+          <input id="onlyCriticalCheck" type="checkbox" />
+          Только критичные (1–2)
+        </label>
+      </div>
+
+      <div class="file-actions">
+        <button id="exportJsonButton" type="button" class="btn-light">Скачать JSON</button>
+        <label class="btn-light file-label">
+          Загрузить JSON
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="clearDataButton" type="button" class="btn-danger">Очистить все</button>
+      </div>
+
+      <p id="adminNotice" class="error"></p>
+      <div id="reviewsContainer" class="reviews-list"></div>
     </section>
   </main>
 
@@ -119,20 +177,34 @@
         <h3>Вход администратора</h3>
         <button id="closeAdminButton" type="button" class="btn-light">✕</button>
       </div>
-      <p class="subtitle">Данные для входа: логин <b>admin</b>, пароль <b>1234</b>.</p>
 
       <form id="adminForm" novalidate>
         <label>
           Логин
-          <input id="adminLoginInput" type="text" placeholder="admin" />
+          <input id="adminLoginInput" type="text" />
         </label>
         <label>
           Пароль
-          <input id="adminPassInput" type="password" placeholder="1234" />
+          <input id="adminPassInput" type="password" />
         </label>
         <p id="adminError" class="error"></p>
         <button type="submit" class="btn-primary">Войти в панель</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения удаления всех отзывов -->
+  <div id="confirmClearModal" class="modal hidden">
+    <div class="card modal-card">
+      <div class="card-head">
+        <h3>Подтверждение удаления</h3>
+        <button id="closeConfirmButton" type="button" class="btn-light">✕</button>
+      </div>
+      <p class="subtitle">Вы уверены, что хотите удалить все отзывы? Отменить это действие будет нельзя.</p>
+      <div class="modal-actions">
+        <button id="cancelClearButton" type="button" class="btn-light">Отмена</button>
+        <button id="confirmClearButton" type="button" class="btn-danger">Да, удалить всё</button>
+      </div>
     </div>
   </div>
 
